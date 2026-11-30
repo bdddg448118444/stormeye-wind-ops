@@ -37,7 +37,7 @@ A live, animated tactical map of US wind, Doppler radar, severe weather, air qua
   - **3-Model Ensemble Check (On-Demand):** Compares US **GFS**, European **ECMWF IFS**, and Canadian **CMC GEM** centroid tracks flown at the plume's median altitude.
   - **Live Ground PM2.5 Monitors (`A` / `?aq=1`):** Plots live EPA AirNow monitors and Clarity sensors (2024 EPA AQI breakpoints) with a downwind vs. regional background spike check.
 - **90-Day Local Archive & Offline Case Files.** Automatically freezes release-day wind cubes and live observations in browser `CacheStorage` for 90 days, with **Export Case / Import Case (`.json`)** for permanent offline replay.
-- **Hardened & Zero-Tracker.** Strict Content Security Policy (`vite.config.ts`, `public/_headers`, `vercel.json`, `scripts/serve-local.mjs`), self-hosted fonts (no Google Fonts/CDNs), `Referrer-Policy: no-referrer`, strict HTML escaping + color allowlists on popups, and automated pre-deploy OPSEC + 4-file CSP parity checks (`npm run deploy:prep`).
+- **Hardened & Zero-Tracker.** Strict Content Security Policy (`<meta>` CSP everywhere including GitHub Pages, plus full HTTP security headers on Cloudflare Pages / Vercel / Netlify / local loopback via `public/_headers`, `vercel.json`, and `scripts/serve-local.mjs`), self-hosted fonts (no Google Fonts/CDNs), `Referrer-Policy: no-referrer`, strict HTML escaping + color allowlists on popups, and automated pre-deploy OPSEC + 4-file CSP parity checks (`npm run deploy:prep`).
 
 ## Public Data Feeds (All Keyless, CORS-Open)
 

@@ -113,7 +113,8 @@ export const MAX_FROZEN_ANCHORS = 64;
 
 /** CacheStorage key of the plume wind archive for the UTC date of `releaseMs`. */
 export function plumeArchiveKey(releaseMs: number): string {
-  return `${ARCHIVE_PREFIX}${new Date(releaseMs).toISOString().slice(0, 10)}`;
+  const safeMs = Number.isFinite(releaseMs) ? Math.max(-8.64e15, Math.min(8.64e15, releaseMs)) : 0;
+  return `${ARCHIVE_PREFIX}${new Date(safeMs).toISOString().slice(0, 10)}`;
 }
 
 /** UTC release date (`YYYY-MM-DD`) of an archive key, or null for any other key. */

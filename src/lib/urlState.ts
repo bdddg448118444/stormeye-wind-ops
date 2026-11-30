@@ -86,6 +86,9 @@ export function serializeUrlState(s: UrlState): string {
   return q.toString();
 }
 
+const MIN_PLUME_START_MS = Date.UTC(2000, 0, 1);
+const MAX_PLUME_START_MS = Date.UTC(2100, 0, 1);
+
 export function parseUrlState(search: string): UrlState {
   const q = new URLSearchParams(search.startsWith('?') ? search.slice(1) : search);
   const eye = parseLatLon(q.get('eye'));
@@ -112,7 +115,9 @@ export function parseUrlState(search: string): UrlState {
     plumeHour: Number.isFinite(ph) ? Math.max(0, Math.min(PLUME_MAX_H, Math.round(ph))) : 0,
   };
   if (q.get('aq') === '1' || q.get('aq') === 'true') out.aq = true;
-  if (Number.isFinite(ptNum) && ptNum > 0) out.plumeStart = Math.round(ptNum);
+  if (Number.isFinite(ptNum) && ptNum >= MIN_PLUME_START_MS && ptNum <= MAX_PLUME_START_MS) {
+    out.plumeStart = Math.round(ptNum);
+  }
   if (psCoord) out.plumeSource = psl ? { ...psCoord, label: psl } : psCoord;
   const pm = q.get('pm');
   if (pm === 'all') out.plumeCompareAll = true;

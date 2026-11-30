@@ -74,6 +74,13 @@ describe('URL query state', () => {
     expect(parseUrlState('?plume=1&pm=du')).toMatchObject({ plume: true, plumeMaterial: 'du' });
     expect(parseUrlState('?plume=1&pm=du').plumeCompareAll).toBeUndefined();
   });
+  it('rejects out-of-range pt timestamps so crafted links cannot throw Invalid time value', () => {
+    expect(parseUrlState('?plume=1&pt=1e20').plumeStart).toBeUndefined();
+    expect(parseUrlState('?plume=1&pt=99999999999999999').plumeStart).toBeUndefined();
+    expect(parseUrlState('?plume=1&pt=1').plumeStart).toBeUndefined();
+    expect(parseUrlState('?plume=1&pt=-5000').plumeStart).toBeUndefined();
+    expect(parseUrlState('?plume=1&pt=Infinity').plumeStart).toBeUndefined();
+  });
   it('parses an empty string', () => {
     expect(parseUrlState('')).toEqual(DEFAULT_URL_STATE);
   });

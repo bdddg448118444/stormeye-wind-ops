@@ -22,6 +22,9 @@ export interface SavedPlumeEvent {
   savedAt: number;
 }
 
+const MIN_START_MS = Date.UTC(2000, 0, 1);
+const MAX_START_MS = Date.UTC(2100, 0, 1);
+
 function isFiniteNum(x: unknown): x is number {
   return typeof x === 'number' && Number.isFinite(x);
 }
@@ -33,7 +36,7 @@ export function parseSavedPlumeEvent(raw: unknown): SavedPlumeEvent | null {
   const par = r.params as Record<string, unknown> | undefined;
   if (!src || !isFiniteNum(src.lat) || !isFiniteNum(src.lon) || typeof src.label !== 'string') return null;
   if (Math.abs(src.lat) > 90 || Math.abs(src.lon) > 180) return null;
-  if (!isFiniteNum(r.startMs) || r.startMs <= 0) return null;
+  if (!isFiniteNum(r.startMs) || r.startMs < MIN_START_MS || r.startMs > MAX_START_MS) return null;
   if (!par || !isFiniteNum(par.airborneFraction) || !isFiniteNum(par.releaseHeightM)) return null;
   if (par.mix !== 'fine' && par.mix !== 'mixed' && par.mix !== 'coarse') return null;
   // Events saved before release modes existed default to the blast puff.
