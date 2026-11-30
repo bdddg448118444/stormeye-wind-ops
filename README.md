@@ -4,6 +4,19 @@ A live, animated tactical map of US wind, Doppler radar, severe weather, air qua
 
 > **Screening Disclaimer:** The plume tracker is a physics-based wind-driven screening model using public weather feeds and explicit source-term assumptions — not a regulatory dispersion model, live chemical sensor, or official health advisory.
 
+## Live Demo & Screenshots
+
+**[Launch StormEye Live on GitHub Pages →](https://bdddg448118444.github.io/stormeye-wind-ops/)**
+
+### Live US Wind, Doppler Radar & Air Quality Monitors
+![StormEye live US wind streamlines, NEXRAD radar, NWS detections, and EPA AirNow/Clarity AQ monitors](docs/screenshots/stormeye-overview.png)
+
+### 7-Day Lagrangian Lead (`Pb`) Plume & Ground Fallout
+![StormEye 7-day lead plume dispersion showing airborne fine fraction and cumulative ground fallout trail](docs/screenshots/stormeye-plume-pb.png)
+
+### 5-Material (`All`) Overlay & Live Comparison Table
+![StormEye 5-material overlay comparing Pb, DU, Metals, RDX/Soot, and Gas aloft vs. fallout](docs/screenshots/stormeye-plume-all.png)
+
 ## Features
 
 - **Live Wind Streamlines.** Thousands of GPU/canvas particles flowing with GFS winds across 5 levels (`10m`, `80m`, `850 hPa`, `500 hPa`, `250 hPa`, hotkeys `1`–`5`) over a speed-color wash.
